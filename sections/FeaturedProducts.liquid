@@ -1,0 +1,75 @@
+<!-- Shopify FeaturedProducts section rebuilt from legacy React component. Theme editor settings allow full control over featured products display. -->
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our Bestsellers" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Premium Collection" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Discover our most-loved products, crafted with the finest natural ingredients" },
+    { "type": "collection", "id": "collection", "label": "Product Collection" },
+    { "type": "range", "id": "max_products", "min": 1, "max": 12, "step": 1, "label": "Number of products to show", "default": 4 }
+  ],
+  "presets": [
+    { "name": "Featured Products", "category": "Products" }
+  ]
+}
+{% endschema %}
+
+<section id="products" class="py-16 md:py-24 lg:py-32 bg-gradient-to-b from-secondary/30 via-background to-secondary/20 relative overflow-hidden" data-testid="section-products">
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="text-center mb-12 md:mb-16">
+      <span class="text-primary font-semibold text-sm uppercase tracking-wider">{{ section.settings.subheading }}</span>
+      <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-4">{{ section.settings.heading }}</h2>
+      <p class="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">{{ section.settings.description }}</p>
+    </div>
+
+    {% assign products = section.settings.collection.products | slice: 0, section.settings.max_products %}
+    {% if section.settings.collection != blank and products.size > 0 %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {% for product in products %}
+          <div class="group border-none shadow-none bg-transparent h-full flex flex-col relative">
+            <div class="p-0 mb-4 relative overflow-hidden rounded-2xl bg-white/50 aspect-[4/5]">
+              <a href="{{ product.url }}" class="block w-full h-full">
+                <img src="{{ product.featured_image | img_url: '600x' }}" alt="{{ product.title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              </a>
+              {% if product.compare_at_price > product.price %}
+                <div class="absolute top-4 left-4">
+                  <span class="bg-primary text-primary-foreground font-bold px-3 py-1 rounded">SAVE {{ product.compare_at_price | minus: product.price | money }}</span>
+                </div>
+              {% endif %}
+              <div class="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <form action="/cart/add" method="post">
+                  <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+                  <button type="submit" class="w-full bg-foreground hover:bg-primary text-background hover:text-primary-foreground rounded-full py-6 font-semibold shadow-xl transition-all duration-300 flex items-center justify-center">
+                    <span class="mr-2">🛒</span> Quick Add
+                  </button>
+                </form>
+              </div>
+            </div>
+            <div class="p-0 text-center flex-1 flex flex-col">
+              <div class="flex justify-center gap-1 mb-2">
+                <span class="w-3 h-3 text-primary">★</span><span class="w-3 h-3 text-primary">★</span><span class="w-3 h-3 text-primary">★</span><span class="w-3 h-3 text-primary">★</span><span class="w-3 h-3 text-primary">★</span>
+              </div>
+              <a href="{{ product.url }}">
+                <h3 class="font-serif text-xl text-foreground mb-2 hover:text-primary transition-colors cursor-pointer">{{ product.title }}</h3>
+              </a>
+              <div class="mt-auto">
+                <div class="flex items-center justify-center gap-3">
+                  <span class="text-xl font-bold text-primary">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="text-base text-muted-foreground line-through font-medium">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center py-20" data-testid="empty-products">
+        <p class="text-muted-foreground">No products available at the moment.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

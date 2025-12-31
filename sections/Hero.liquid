@@ -1,0 +1,63 @@
+<!-- Shopify Hero section rebuilt from legacy React component. Includes theme editor settings for easy customization. -->
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome to <span class='bg-gradient-to-r from-primary via-amber-500 to-amber-600 bg-clip-text text-transparent'>Feezish</span>"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Where nature meets skincare — indulge in the blend of Milk & Honey"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "category": "Hero"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden" data-testid="section-hero">
+  <div
+    class="absolute inset-0 bg-cover bg-center"
+    style="background-image: url({{ section.settings.background_image | image_url }});"
+  >
+    <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background"></div>
+  </div>
+  <div class="relative z-10 container mx-auto px-4 text-center pt-20 pb-32">
+    <span class="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-sm font-medium text-primary mb-4">
+      Premium Milk &amp; Honey Skincare
+    </span>
+    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight" data-testid="text-hero-title">
+      {{ section.settings.heading | escape }}
+    </h1>
+    <p class="text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto font-light" data-testid="text-hero-subtitle">
+      {{ section.settings.subheading | escape }}
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
+      <a href="/#products" class="bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto rounded">
+        {{ section.settings.button_text | escape }}
+      </a>
+    </div>
+  </div>
+</section>

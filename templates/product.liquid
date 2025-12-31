@@ -1,0 +1,101 @@
+<!-- Product detail page: fully Shopify-native and matching legacy layout -->
+
+{% section 'Navigation' %}
+
+<main class="min-h-screen bg-gradient-to-b from-background via-secondary/10 to-background relative overflow-hidden">
+  <div class="container mx-auto px-4 py-12 md:py-20 relative z-10">
+
+    <div class="mb-12">
+      <a href="{{ routes.all_products_collection_url }}" class="text-muted-foreground hover:text-foreground flex items-center gap-2">
+        &larr; Back to Shop
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+      <!-- Product Image Section -->
+      <div class="relative flex items-center justify-center">
+        <div class="relative w-full aspect-square bg-gradient-to-br from-secondary/50 via-background to-secondary/30 rounded-2xl overflow-hidden shadow-lg border border-primary/20">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | img_url: '800x' }}" alt="{{ product.title | escape }}" class="w-full h-full object-cover" />
+          {% endif %}
+          {% if product.compare_at_price_max > product.price %}
+            <span class="absolute top-8 right-8 bg-gradient-to-r from-primary to-amber-400 text-primary-foreground text-lg px-6 py-2 shadow-lg rounded">
+              On Sale
+            </span>
+          {% endif %}
+        </div>
+      </div>
+      
+      <!-- Product Info Section -->
+      <div class="flex flex-col justify-between">
+        <!-- Header -->
+        <div>
+          <span class="text-primary font-semibold text-sm uppercase tracking-widest">
+            {{ product.type }}
+          </span>
+          <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-4 mb-4 leading-tight">{{ product.title }}</h1>
+          <div class="flex items-center gap-3 mb-8">
+            <div class="flex gap-1">
+              {% for i in (1..5) %}
+                <span class="text-primary">★</span>
+              {% endfor %}
+            </div>
+            <span class="text-sm text-muted-foreground">(127 reviews)</span>
+          </div>
+          <!-- Price -->
+          <div class="flex items-baseline gap-4 mb-8">
+            <span class="text-5xl font-bold bg-gradient-to-r from-primary to-amber-500 bg-clip-text text-transparent">
+              {{ product.price | money }}
+            </span>
+            {% if product.compare_at_price_max > product.price %}
+              <span class="text-2xl text-muted-foreground line-through">
+                {{ product.compare_at_price_max | money }}
+              </span>
+            {% endif %}
+          </div>
+          <p class="text-muted-foreground text-lg leading-relaxed mb-8">
+            {{ product.description }}
+          </p>
+          <!-- Product benefits (static for now, could be metafields) -->
+          <div class="space-y-3 mb-8 p-6 bg-gradient-to-br from-secondary/40 to-secondary/20 rounded-xl border border-primary/20">
+            <h3 class="font-serif text-lg font-semibold text-foreground mb-4">Key Benefits</h3>
+            <ul class="space-y-3 text-sm text-muted-foreground">
+              <li class="flex gap-3 items-start"><span class="text-primary text-lg flex-shrink-0">✓</span> 100% natural & organic ingredients sourced from trusted suppliers</li>
+              <li class="flex gap-3 items-start"><span class="text-primary text-lg flex-shrink-0">✓</span> Luxurious texture that glides effortlessly onto skin</li>
+              <li class="flex gap-3 items-start"><span class="text-primary text-lg flex-shrink-0">✓</span> Fast-absorbing with zero greasy residue</li>
+              <li class="flex gap-3 items-start"><span class="text-primary text-lg flex-shrink-0">✓</span> Dermatologist-tested, vegan & cruelty-free</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Add to Cart -->
+        <form action="/cart/add" method="post" class="flex gap-4">
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+          <button type="submit" class="flex-1 bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground py-7 text-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl rounded">
+            &#128722; Add to Cart
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Additional Info Cards -->
+    <div class="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="bg-gradient-to-br from-secondary/30 to-secondary/10 border-primary/20 overflow-hidden rounded-2xl p-8 text-center">
+        <div class="w-16 h-16 bg-gradient-to-br from-primary/20 to-amber-400/20 rounded-full flex items-center justify-center mx-auto mb-4">🚚</div>
+        <h3 class="font-serif font-semibold text-foreground mb-2">Free Shipping</h3>
+        <p class="text-sm text-muted-foreground">On orders over $50 worldwide</p>
+      </div>
+      <div class="bg-gradient-to-br from-secondary/30 to-secondary/10 border-primary/20 overflow-hidden rounded-2xl p-8 text-center">
+        <div class="w-16 h-16 bg-gradient-to-br from-primary/20 to-amber-400/20 rounded-full flex items-center justify-center mx-auto mb-4">↩️</div>
+        <h3 class="font-serif font-semibold text-foreground mb-2">30-Day Returns</h3>
+        <p class="text-sm text-muted-foreground">Hassle-free returns & exchanges</p>
+      </div>
+      <div class="bg-gradient-to-br from-secondary/30 to-secondary/10 border-primary/20 overflow-hidden rounded-2xl p-8 text-center">
+        <div class="w-16 h-16 bg-gradient-to-br from-primary/20 to-amber-400/20 rounded-full flex items-center justify-center mx-auto mb-4">💬</div>
+        <h3 class="font-serif font-semibold text-foreground mb-2">Expert Support</h3>
+        <p class="text-sm text-muted-foreground">Dedicated customer service team</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+{% section 'Footer' %}

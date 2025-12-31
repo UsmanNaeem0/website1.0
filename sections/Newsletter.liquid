@@ -1,0 +1,48 @@
+<!-- Shopify Newsletter section with theme editor customization. -->
+
+{% schema %}
+{
+  "name": "Newsletter Signup",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join the Glow Club" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Subscribe for skincare tips, exclusive offers, and be the first to know about new products" },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Enter your email" },
+    { "type": "text", "id": "button_text", "label": "Button Text", "default": "Subscribe" },
+    { "type": "textarea", "id": "privacy_text", "label": "Privacy notice", "default": "We respect your privacy. Unsubscribe at any time." }
+  ],
+  "presets": [
+    { "name": "Newsletter Signup", "category": "Contact" }
+  ]
+}
+{% endschema %}
+
+<section id="contact" class="py-16 md:py-24 lg:py-32 bg-gradient-to-br from-primary/5 via-background to-amber-400/5 relative overflow-hidden" data-testid="section-newsletter">
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4" data-testid="text-newsletter-title">
+        {{ section.settings.heading }}
+      </h2>
+      <p class="text-base md:text-lg text-muted-foreground mb-8 max-w-xl mx-auto" data-testid="text-newsletter-subtitle">{{ section.settings.subheading }}</p>
+
+      <!-- Shopify's standard newsletter form integration -->
+      <form method="post" action="/contact#newsletter" id="ContactFooter-NewsletterForm" accept-charset="UTF-8" class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" data-testid="form-newsletter">
+        <input type="hidden" name="form_type" value="customer" />
+        <input type="hidden" name="utf8" value="✓" />
+        <input type="hidden" name="contact[tags]" value="newsletter" />
+
+        <input
+          type="email"
+          name="contact[email]"
+          id="NewsletterForm--input"
+          placeholder="{{ section.settings.placeholder }}"
+          class="h-12 md:h-14 px-6 text-base border-2 border-primary/30 focus:border-primary transition-colors flex-1 rounded"
+          required
+          aria-label="Email"
+        />
+        <button type="submit" class="bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground px-8 h-12 md:h-14 text-base font-semibold transition-all duration-300 shadow-lg hover:shadow-xl rounded" data-testid="button-newsletter-submit">{{ section.settings.button_text }}</button>
+      </form>
+
+      <p class="text-xs text-muted-foreground mt-4">{{ section.settings.privacy_text }}</p>
+    </div>
+  </div>
+</section>

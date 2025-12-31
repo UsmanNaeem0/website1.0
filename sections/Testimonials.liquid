@@ -1,0 +1,65 @@
+<!-- Shopify Testimonials section with theme editor blocks for individual testimonials. -->
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by Skin, Trusted by You" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Testimonials" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Portrait Image" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Sarah Johnson" },
+        { "type": "text", "id": "role", "label": "Role/Title", "default": "Customer" },
+        { "type": "range", "id": "rating", "label": "Star Rating", "min": 1, "max": 5, "default": 5 },
+        { "type": "textarea", "id": "content", "label": "Testimonial Content", "default": "Absolutely love these products! My skin has never been so soft and radiant." }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Testimonials", "category": "Text" }
+  ]
+}
+{% endschema %}
+
+<section class="py-16 md:py-24 lg:py-32 bg-gradient-to-br from-secondary/40 via-primary/10 to-secondary/40 relative overflow-hidden" data-testid="section-testimonials">
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="text-center mb-12 md:mb-16">
+      <span class="text-primary font-semibold text-sm uppercase tracking-wider">{{ section.settings.subheading }}</span>
+      <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4" data-testid="text-testimonials-title">{{ section.settings.heading }}</h2>
+    </div>
+    {% if section.blocks.size > 0 %}
+      <div class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 gap-10">
+          {% for block in section.blocks %}
+            <div class="bg-card/80 backdrop-blur-sm border-primary/20 rounded-2xl p-8 md:p-12 flex flex-col items-center text-center space-y-6">
+              {% if block.settings.image != blank %}
+                <div class="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden ring-4 ring-primary/20 mx-auto mb-4">
+                  <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.name }}" class="w-full h-full object-cover" />
+                </div>
+              {% endif %}
+              <div class="flex space-x-1 justify-center">
+                {% for i in (1..block.settings.rating) %}
+                  <span class="text-primary">★</span>
+                {% endfor %}
+              </div>
+              <p class="text-base md:text-lg text-foreground leading-relaxed italic max-w-2xl">"{{ block.settings.content }}"</p>
+              <div>
+                <h4 class="font-serif text-lg md:text-xl font-semibold text-foreground">{{ block.settings.name }}</h4>
+                <p class="text-sm text-muted-foreground">{{ block.settings.role }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <div class="text-center py-20" data-testid="empty-testimonials">
+        <p class="text-muted-foreground">No testimonials available at the moment.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

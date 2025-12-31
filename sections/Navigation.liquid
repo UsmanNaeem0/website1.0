@@ -1,0 +1,71 @@
+<!-- Shopify Navigation section rebuilt from legacy React component -->
+
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background/80 backdrop-blur-lg shadow-md" data-testid="navigation-bar">
+  <div class="container mx-auto px-4 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+      <a href="{{ routes.root_url }}" class="flex items-center space-x-2 group" data-testid="link-home">
+        <div class="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-gradient-to-br from-primary to-amber-400 flex items-center justify-center transition-transform group-hover:scale-105">
+          <span class="font-serif text-lg lg:text-xl font-bold text-primary-foreground">F</span>
+        </div>
+        <span class="font-serif text-xl lg:text-2xl font-bold bg-gradient-to-r from-primary to-amber-600 bg-clip-text text-transparent">
+          Feezish
+        </span>
+      </a>
+
+      <div class="hidden md:flex items-center space-x-1 lg:space-x-2">
+        <a href="{{ routes.root_url }}" class="relative px-3 lg:px-4 py-2 text-sm lg:text-base font-medium text-foreground hover:text-primary transition-colors group">
+          Home
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-amber-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="{{ routes.all_products_collection_url }}" class="relative px-3 lg:px-4 py-2 text-sm lg:text-base font-medium text-foreground hover:text-primary transition-colors group">
+          Shop
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-amber-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="{{ routes.root_url }}#about" class="relative px-3 lg:px-4 py-2 text-sm lg:text-base font-medium text-foreground hover:text-primary transition-colors group">
+          About
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-amber-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="{{ routes.root_url }}#contact" class="relative px-3 lg:px-4 py-2 text-sm lg:text-base font-medium text-foreground hover:text-primary transition-colors group">
+          Contact
+          <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-amber-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </div>
+
+      <div class="flex items-center space-x-2 lg:space-x-4">
+        <a href="{{ routes.cart_url }}" class="relative p-2 text-foreground hover:text-primary transition-colors">
+          <span class="sr-only">Cart</span>
+          <span class="text-2xl">&#128722;</span>
+          <span class="absolute -top-1 -right-1 w-4 h-4 bg-primary text-primary-foreground text-xs rounded-full flex items-center justify-center">
+            <span id="cart-count">{{ cart.item_count }}</span>
+          </span>
+        </a>
+        <a href="{{ routes.all_products_collection_url }}" class="hidden md:block bg-gradient-to-r from-primary to-amber-400 hover:from-amber-400 hover:to-primary text-primary-foreground px-4 py-2 rounded transition-all duration-300">
+          Shop Now
+        </a>
+        <button type="button" class="md:hidden p-2 text-foreground hover:text-primary" id="mobile-menu-toggle" aria-label="Toggle menu">
+          <span class="text-2xl">☰</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-40 bg-background md:hidden hidden">
+  <div class="flex flex-col items-center justify-center h-full space-y-8 pt-20">
+    <a href="{{ routes.root_url }}" class="text-2xl font-serif font-semibold text-foreground hover:text-primary transition-colors">Home</a>
+    <a href="{{ routes.all_products_collection_url }}" class="text-2xl font-serif font-semibold text-foreground hover:text-primary transition-colors">Shop</a>
+    <a href="{{ routes.root_url }}#about" class="text-2xl font-serif font-semibold text-foreground hover:text-primary transition-colors">About</a>
+    <a href="{{ routes.root_url }}#contact" class="text-2xl font-serif font-semibold text-foreground hover:text-primary transition-colors">Contact</a>
+    <a href="{{ routes.all_products_collection_url }}" class="w-full max-w-xs bg-gradient-to-r from-primary to-amber-400 text-primary-foreground px-8 py-6 text-lg rounded text-center">
+      Shop Now
+    </a>
+  </div>
+</div>
+
+<script>
+  document.getElementById('mobile-menu-toggle')?.addEventListener('click', function() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('hidden');
+  });
+</script>

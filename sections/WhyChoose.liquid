@@ -1,0 +1,57 @@
+<!-- Shopify WhyChoose section rebuilt from legacy React component. Theme editor settings let you control the section content and features. -->
+
+{% schema %}
+{
+  "name": "Why Choose",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why Choose Feezish?" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Experience the difference of pure, natural skincare that truly cares for you" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "leaf", "label": "Leaf" },
+          { "value": "droplets", "label": "Droplets" },
+          { "value": "shield", "label": "Shield Check" },
+          { "value": "heart", "label": "Heart" }],
+          "default": "leaf"
+        },
+        { "type": "text", "id": "title", "label": "Feature Title", "default": "100% Natural Ingredients" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Only the finest organic milk and pure golden honey, sourced sustainably" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Why Choose", "category": "Information" }]
+}
+{% endschema %}
+
+<section class="py-16 md:py-24 lg:py-32 bg-gradient-to-b from-background via-secondary/30 to-background relative overflow-hidden" data-testid="section-why-choose">
+  <div class="container mx-auto px-4 relative z-10">
+    <div class="text-center mb-12 md:mb-16">
+      <span class="text-primary font-semibold text-sm uppercase tracking-wider">Why Feezish</span>
+      <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-4" data-testid="text-why-choose-title">{{ section.settings.heading }}</h2>
+      <p class="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">{{ section.settings.subheading }}</p>
+    </div>
+    {% if section.blocks.size > 0 %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+      {% for block in section.blocks %}
+        <div class="text-center h-full border-primary/20 rounded-2xl p-6 md:p-8 space-y-4 bg-card/80 backdrop-blur-sm">
+          <div class="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-gradient-to-br from-primary/20 to-amber-400/20 mb-4">
+            {% case block.settings.icon %}
+              {% when "leaf" %}<span class="text-primary text-4xl">🍃</span>
+              {% when "droplets" %}<span class="text-primary text-4xl">💧</span>
+              {% when "shield" %}<span class="text-primary text-4xl">🛡️</span>
+              {% when "heart" %}<span class="text-primary text-4xl">❤️</span>
+            {% endcase %}
+          </div>
+          <h3 class="font-serif text-lg md:text-xl font-semibold text-foreground">{{ block.settings.title }}</h3>
+          <p class="text-sm md:text-base text-muted-foreground leading-relaxed">{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
